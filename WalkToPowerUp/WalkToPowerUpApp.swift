@@ -10,23 +10,16 @@ import SwiftData
 
 @main
 struct WalkToPowerUpApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+    // TODO: 나중에 Weapon, Player 등으로 교체
+    // 일단 SwiftData가 급하지 않다면 주석처리하거나 제거 가능
+    // let container: ModelContainer = try! ModelContainer(for: Schema([Weapon.self, Player.self]))
 
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
+    @StateObject private var appCoordinator = AppCoordinator()
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            appCoordinator.rootView
+                // .modelContainer(container) // SwiftData 준비되면 주입
         }
-        .modelContainer(sharedModelContainer)
     }
 }
