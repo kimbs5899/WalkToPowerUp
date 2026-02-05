@@ -13,10 +13,9 @@ final class AppCoordinator: ObservableObject, Coordinator {
     var childCoordinators: [Coordinator] = []
 
     init() {
-        let vm = MainViewModel()
         self.rootView = AnyView(
             NavigationStack {
-                MainView(vm: vm)
+                MainView()
             }
         )
     }
