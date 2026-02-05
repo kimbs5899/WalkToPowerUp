@@ -1,13 +1,14 @@
 import SwiftUI
 
 struct ContentView: View {
+    var mainView: MainView
     var body: some View {
         NavigationStack {
-            MainView(vm: MainViewModel())
+            mainView
         }
     }
 }
 
 #Preview {
-    ContentView()
+    ContentView(mainView: MainView())
 }
